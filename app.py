@@ -11,11 +11,13 @@ app = Flask(__name__)
 
 def get_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Adarsh@2006",  # <-- Change this to your MySQL password
-        database="expense_tracker"
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME"),
+        port=int(os.getenv("DB_PORT", 3306))
     )
+
 
 def get_budget_status(cursor):
     selected_month = date.today().strftime("%Y-%m")
