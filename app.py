@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 from datetime import date
 import mysql.connector
 from flask import Flask, render_template, request, redirect, url_for
@@ -8,7 +9,7 @@ matplotlib.use("Agg")  # Must be set before importing pyplot for web servers
 import matplotlib.pyplot as plt
 
 app = Flask(__name__)
-
+load_dotenv()
 def get_connection():
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),
